@@ -36,3 +36,48 @@ def test_merchant_agent_query_flow():
     assert "evidence" in res
     assert "recommendation" in res
     assert len(state.chat_history) == 1
+
+
+def test_cart_checkout_includes_every_item():
+    from agents.customer_agent import CustomerShoppingAgent
+
+    class FakeOrders:
+        def create_order(self, customer_id, items, amount):
+            self.items = [dict(item) for item in items]
+            self.amount = amount
+            return {"order_id": "ORD-TEST-MULTI", "items": self.items, "amount": amount}
+
+    class FakePayments:
+        def initiate_payment(self, **kwargs):
+            return {
+                "transaction_id": "TXN-TEST-MULTI",
+                "order_id": kwargs["order_id"],
+                "amount": kwargs["amount"],
+                "status": "INITIATED",
+                "requires_human_confirmation": True
+            }
+
+    class FakePlanner:
+        def create_checkout_plan(self, *args):
+            return []
+
+    fake_orders = FakeOrders()
+    agent = CustomerShoppingAgent(
+        o_tools=fake_orders,
+        pay_tools=FakePayments(),
+        planner=FakePlanner()
+    )
+    state = CustomerSessionState(session_id="multi_cart_test")
+    state.cart = [
+        {"product_id": "P-1", "product_name": "Headphones", "price": 2000.0, "quantity": 1, "subtotal": 2000.0},
+        {"product_id": "P-2", "product_name": "Mouse", "price": 1000.0, "quantity": 2, "subtotal": 2000.0},
+    ]
+
+    result = agent.prepare_cart_checkout(state)
+
+    assert result["success"] is True
+    assert len(fake_orders.items) == 2
+    assert {item["product_id"] for item in fake_orders.items} == {"P-1", "P-2"}
+    assert result["cart_summary"]["total_payable"] == 4000.0
+    assert state.active_transaction["status"] == "INITIATED"
+    assert len(state.cart) == 2

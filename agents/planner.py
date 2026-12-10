@@ -57,17 +57,17 @@ class AgentPlanner:
         return [
             AgentExecutionStep(
                 step_id="CHK-1",
-                title=f"Added '{product_name}' to cart",
-                tool_name="add_to_cart",
+                title=f"Checkout prepared for {product_name}",
+                tool_name="prepare_checkout",
                 status="COMPLETED",
-                details=f"1 item added at ₹{amount:,.2f}"
+                details=f"Order total: ₹{amount:,.2f}"
             ),
             AgentExecutionStep(
                 step_id="CHK-2",
                 title="Calculated order breakdown & taxes",
                 tool_name="calculate_cart_total",
                 status="COMPLETED",
-                details=f"Subtotal: ₹{amount:,.2f}, GST included, Free delivery eligible"
+                details=f"Final payable amount: ₹{amount:,.2f}"
             ),
             AgentExecutionStep(
                 step_id="CHK-3",
