@@ -29,41 +29,58 @@ def render_customer_view(state: CustomerSessionState):
         unsafe_allow_html=True
     )
 
-    # Example Prompts — covers all 6 product categories
+    # Example Prompts — set the widget state before the search input is created.
+    def set_customer_prompt(prompt: str):
+        st.session_state["customer_search_input"] = prompt
+
     st.markdown("##### 💡 Try Example Prompts:")
     row1_c1, row1_c2, row1_c3, row1_c4 = st.columns(4)
     row2_c1, row2_c2, row2_c3, row2_c4 = st.columns(4)
     
-    selected_prompt = None
     with row1_c1:
-        if st.button("🎧 Wireless headphones under ₹5,000", use_container_width=True):
-            selected_prompt = "I need wireless headphones under ₹5,000 with good battery life."
+        st.button(
+            "🎧 Wireless headphones under ₹5,000", use_container_width=True,
+            on_click=set_customer_prompt, args=("I need wireless headphones under ₹5,000 with good battery life.",)
+        )
     with row1_c2:
-        if st.button("💻 Laptop for coding under ₹60,000", use_container_width=True):
-            selected_prompt = "I need a laptop for coding under ₹60,000."
+        st.button(
+            "💻 Laptop for coding under ₹60,000", use_container_width=True,
+            on_click=set_customer_prompt, args=("I need a laptop for coding under ₹60,000.",)
+        )
     with row1_c3:
-        if st.button("📱 Best phones under ₹25,000", use_container_width=True):
-            selected_prompt = "Compare the best phones under ₹25,000."
+        st.button(
+            "📱 Best phones under ₹25,000", use_container_width=True,
+            on_click=set_customer_prompt, args=("Compare the best phones under ₹25,000.",)
+        )
     with row1_c4:
-        if st.button("⌚ Smartwatch with AMOLED display", use_container_width=True):
-            selected_prompt = "Find a smartwatch with AMOLED display and good battery."
+        st.button(
+            "⌚ Smartwatch with AMOLED display", use_container_width=True,
+            on_click=set_customer_prompt, args=("Find a smartwatch with AMOLED display and good battery.",)
+        )
     with row2_c1:
-        if st.button("👟 Running shoes under ₹4,000", use_container_width=True):
-            selected_prompt = "Find running shoes under ₹4,000 with cushioning."
+        st.button(
+            "👟 Running shoes under ₹4,000", use_container_width=True,
+            on_click=set_customer_prompt, args=("Find running shoes under ₹4,000 with cushioning.",)
+        )
     with row2_c2:
-        if st.button("🖱️ Keyboard & mouse for work", use_container_width=True):
-            selected_prompt = "I need a wireless mouse and mechanical keyboard for office."
+        st.button(
+            "🖱️ Keyboard & mouse for work", use_container_width=True,
+            on_click=set_customer_prompt, args=("I need a wireless mouse and mechanical keyboard for office.",)
+        )
     with row2_c3:
-        if st.button("🔋 Power bank for laptop charging", use_container_width=True):
-            selected_prompt = "Find a power bank that can charge laptops."
+        st.button(
+            "🔋 Power bank for laptop charging", use_container_width=True,
+            on_click=set_customer_prompt, args=("Find a power bank that can charge laptops.",)
+        )
     with row2_c4:
-        if st.button("🛒 Browse All Products", use_container_width=True):
-            selected_prompt = "Show me all products across every category."
+        st.button(
+            "🛒 Browse All Products", use_container_width=True,
+            on_click=set_customer_prompt, args=("Show me all products across every category.",)
+        )
 
     # Search Bar
     user_input = st.text_input(
         "Tell me what you want to buy...",
-        value=selected_prompt or "",
         placeholder="e.g. Find wireless headphones under ₹5,000 with good battery life",
         key="customer_search_input"
     )
