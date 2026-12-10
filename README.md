@@ -1,302 +1,286 @@
-# ⚡ PayPilot Agent
+# PayPilot Agent – AI Shopping & Merchant Growth Assistant
 
-> **AI-Powered Agentic Commerce & Merchant Growth Platform**  
-> *Built for the Razorpay AI Builder Internship 2026 — Track 1: AI Growth*
+## About this project
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688.svg)](https://fastapi.tiangolo.com)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.35+-FF4B4B.svg)](https://streamlit.io)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests: Passing](https://img.shields.io/badge/Tests-15%20Passed%20(100%25)-success.svg)](#testing)
+PayPilot Agent is a prototype AI-powered commerce application built with Python and Streamlit.
+It provides a conversational shopping assistant and a merchant analytics copilot.
+I built the customer shopping workflow, product discovery and ranking integration, cart management, simulated checkout, and merchant analytics interface.
+The application uses an optional OpenAI model for intent extraction, with a deterministic fallback when the API is unavailable.
+One challenging problem was connecting multiple agent steps while keeping checkout safe and requiring explicit user confirmation before simulated payment.
+I also worked on improving multi-item cart checkout and the example shopping prompt interaction.
+This project uses synthetic demonstration commerce data and does not process real payments.
+Next, I would improve evaluation coverage, recommendation quality, error handling, and support for real commerce integrations.
 
----
+## Project Overview
 
-## 📌 Executive Overview
+PayPilot Agent demonstrates how AI-assisted workflows can support two sides of an online commerce platform:
 
-**PayPilot Agent** is a production-style, dual-sided agentic commerce platform that redefines how consumers discover products and how merchants optimize checkout conversion.
+- **Customer Shopping Agent:** Understands shopping requests, searches a product catalog, ranks matching products, explains recommendations, and supports cart and checkout workflows.
+- **Merchant Growth Copilot:** Displays commerce metrics and helps merchants explore sales, conversion, and payment-related trends using database-backed analytics.
 
-Unlike conventional chatbots that simply emit static text, PayPilot implements **genuine tool-based agent autonomy**:
-1. **Customer Shopping Agent**: Understands conversational shopping requirements, searches an indexed SQL catalog, evaluates spec trade-offs, scores options (0–100% AI Match), explains selections, prepares cart line items, and guides the user through a **safe Human-in-the-Loop (HITL) checkout**.
-2. **Merchant Growth Copilot**: Continuously analyzes 1,500+ orders and transactions, detects 6 high-impact growth vectors (e.g., high-ticket checkout abandonment, payment gateway timeouts), and answers natural language questions with **zero hallucinated metrics** backed by deterministic SQL queries.
+The application is a learning and demonstration prototype, not a production payment platform.
 
-> ⚠️ **Safety Notice**: This platform uses a simulated payment state machine for demonstration and research purposes. It never collects real financial credentials, card numbers, or CVVs.
+## Live Demo
 
----
+- **Streamlit application:** https://paypilot-agent-bjv3cmowrx7jkvdm3ryyff.streamlit.app/
+- **GitHub repository:** https://github.com/Nandini443/PAYPILOT-AGENT
 
-## 🎯 Problem & Solution
+## Key Features
 
-| The Challenge in Modern Commerce | PayPilot Agent Solution |
-| :--- | :--- |
-| **Catalog Friction**: Shoppers face decision paralysis with rigid filter menus and search bars. | **Autonomous Discovery Agent**: Conversational intent extraction with semantic feature matching and explainable AI scores. |
-| **Checkout Abandonment**: Unexplained drop-offs (~24% on orders > ₹3,000) cost merchants millions. | **Automated Growth Engine**: Diagnoses checkout friction and prescribes actionable Razorpay Affordability experiments. |
-| **Payment Failures**: Gateway timeouts and bank declines lead to silent revenue leakage. | **Payment Method Diagnostics**: Telemetry breakdown of UPI, Card, Net Banking, and Wallet success rates with Smart Retry recommendations. |
-| **Safety Risks in AI Agents**: Unchecked autonomy authorizing real financial charges. | **Human-in-the-Loop Gate**: Finite state machine strictly requiring explicit human approval before payment processing. |
-| **API Dependency / Flakiness**: Cloud LLM rate limits breaking critical demos. | **Dual-Engine Architecture**: Seamless 100% offline deterministic fallback mode requiring zero API keys. |
+### 1. Customer Shopping Agent
 
----
+- Accepts natural-language shopping requests.
+- Extracts requirements such as product category, budget, and preferences.
+- Searches the SQLite product catalog.
+- Ranks products and displays recommendation scores and matching reasons.
+- Supports product comparison.
+- Allows users to add multiple products to a cart.
+- Calculates cart totals.
+- Prepares orders and simulated payment sessions.
+- Requires explicit user confirmation before completing simulated checkout.
 
-## 🏗️ System Architecture
+### 2. Merchant Growth Copilot
 
+- Displays commerce KPIs and visual analytics.
+- Explores revenue, conversion, average order value, and payment performance.
+- Identifies potential growth opportunities from available demonstration data.
+- Supports natural-language questions about merchant analytics.
+- Uses database-derived information for analytical responses.
+
+### 3. AI and Automation
+
+- Optional OpenAI integration for shopping intent extraction.
+- Deterministic intent extraction fallback when the API is unavailable.
+- Agent planner for organising workflow steps.
+- Tool-based product search, ranking, cart, order, payment, and analytics operations.
+
+## Technology Stack
+
+| Area | Technologies |
+|---|---|
+| Programming language | Python |
+| Frontend | Streamlit |
+| Backend API | FastAPI |
+| AI integration | OpenAI API (optional) |
+| Fallback processing | Deterministic Python-based intent extraction |
+| Database | SQLite |
+| Data processing | Pandas |
+| Visualisation | Plotly |
+| Data validation | Pydantic |
+| Testing | Pytest |
+
+## Application Workflow
+
+### Customer workflow
+
+1. The customer enters a shopping request.
+2. The intent extraction component identifies shopping requirements.
+3. The product tools search the catalog.
+4. Matching products are ranked and presented.
+5. The customer adds products to the cart.
+6. The application calculates the order total.
+7. A simulated payment session is prepared.
+8. The customer explicitly confirms the simulated payment.
+9. The application displays the transaction result.
+
+### Merchant workflow
+
+1. The merchant opens the dashboard.
+2. The application retrieves commerce data from SQLite.
+3. Analytics tools calculate relevant metrics.
+4. The dashboard displays visual summaries.
+5. The merchant asks a question about business performance.
+6. The copilot provides a response based on available analytics data.
+
+## Project Structure
+
+```text
+PAYPILOT-AGENT/
+│
+├── agents/
+│   ├── customer_agent.py
+│   ├── merchant_agent.py
+│   ├── planner.py
+│   └── state.py
+│
+├── ai/
+│   ├── agent.py
+│   ├── fallback.py
+│   ├── llm_client.py
+│   └── prompts.py
+│
+├── app/
+│   ├── streamlit_app.py
+│   ├── customer_ui.py
+│   ├── merchant_ui.py
+│   └── components/
+│
+├── backend/
+│   ├── main.py
+│   └── api/
+│
+├── database/
+│   ├── database.py
+│   └── seed.py
+│
+├── tools/
+│   ├── product_tools.py
+│   ├── cart_tools.py
+│   ├── order_tools.py
+│   ├── payment_tools.py
+│   └── analytics_tools.py
+│
+├── tests/
+│
+├── .env.example
+├── .gitignore
+├── requirements.txt
+└── README.md
 ```
-                                  ┌──────────────────────────────┐
-                                  │      Streamlit Frontend      │
-                                  │  (Customer UI / Merchant UI) │
-                                  └──────────────┬───────────────┘
-                                                 │
-                                  ┌──────────────▼───────────────┐
-                                  │     FastAPI Backend API      │
-                                  │   (/api/customer, /merchant) │
-                                  └──────────────┬───────────────┘
-                                                 │
-                   ┌─────────────────────────────┴─────────────────────────────┐
-                   ▼                                                           ▼
-    ┌─────────────────────────────┐                             ┌─────────────────────────────┐
-    │   Customer Shopping Agent   │                             │    Merchant Growth Copilot  │
-    ├─────────────────────────────┤                             ├─────────────────────────────┤
-    │ • Planner & Reasoning Steps │                             │ • 6-Vector Growth Engine    │
-    │ • Catalog Search & Ranking  │                             │ • Deterministic SQL Queries │
-    │ • Dynamic Cart & Taxes      │                             │ • Failure Reason Breakdown  │
-    │ • Human-in-the-Loop Payment │                             │ • Zero Metric Hallucination │
-    └──────────────┬──────────────┘                             └──────────────┬──────────────┘
-                   │                                                           │
-                   └─────────────────────────────┬─────────────────────────────┘
-                                                 │
-                                  ┌──────────────▼───────────────┐
-                                  │    Autonomous Tools Layer    │
-                                  │  (Products, Cart, Pay, SQL)  │
-                                  └──────────────┬───────────────┘
-                                                 │
-                                  ┌──────────────▼───────────────┐
-                                  │   SQLite Database (Indexed)  │
-                                  │   (products, orders, txns)   │
-                                  └──────────────────────────────┘
-```
 
----
+## Installation and Setup
 
-## 🔄 Agent Commerce Workflow
+### 1. Clone the repository
 
-```
-User Query: "Find wireless headphones under ₹5,000 with good battery life"
-   │
-   ▼
-[Intent Extraction] ──> Budget: ₹5,000 | Category: Headphones | Prefs: ['battery life', 'wireless']
-   │
-   ▼
-[Tool Execution] ────> search_products() -> filter_products() -> rank_products()
-   │
-   ▼
-[Recommendation] ───> 🏆 SonicPulse Pro ANC (₹4,799 | 4.6★ | 95% AI Match)
-   │
-   ▼
-[Checkout Prep] ────> add_to_cart() -> calculate_cart_total() -> initiate_payment()
-   │
-   ▼
-┌────────────────────────────────────────────────────────────────────────┐
-│                   HUMAN-IN-THE-LOOP SAFETY GATE                        │
-│  UI displays: Total Payable = ₹4,799.00 | Method = UPI                 │
-│  Awaits explicit click on [Confirm Payment]                            │
-└───────────────────────────────────┬────────────────────────────────────┘
-                                    │
-                                    ▼
-[Payment Execution] ─> State Transition: INITIATED -> PROCESSING -> SUCCESS
-                                    │
-                                    ▼
-[Order Confirmation] > Order ORD-XXXXX Confirmed | Cart Cleared | Telemetry Logged
-```
-
----
-
-## 💡 Key Features
-
-### 🛍️ Customer Experience
-- **Conversational Shopping**: Enter natural prompts or pick from instant demo presets.
-- **Transparent Agent Telemetry**: Live timeline showing tool execution (`intent_extractor`, `search_products`, `rank_products`) without exposing private chain-of-thought.
-- **Explainable Product Cards**: Visual badges with AI Match % and concrete bulleted criteria checklists.
-- **Spec Comparison Matrix**: Side-by-side spec comparison of top candidate products.
-- **Safe Simulated Checkout**: Stateful payment processing with controlled demo failure testing (`BANK_DECLINED`, `TIMEOUT`, `INSUFFICIENT_FUNDS`).
-
-### 📈 Merchant Growth Copilot
-- **Executive KPI Dashboard**: Live metrics for Gross Revenue, Conversion Rate, AOV, Payment Success Rate, and Abandonment Rate.
-- **Interactive Visualizations (Plotly)**: Commerce Conversion Funnel drop-offs, Daily Revenue Trends, Payment Method Success comparisons, and Failure Reason donut charts.
-- **6-Vector Growth Opportunity Engine**:
-  1. *Mitigate High Checkout Abandonment on Orders > ₹3,000* (Severity: HIGH)
-  2. *Elevate Payment Success Rate on Failing Gateways* (Severity: HIGH)
-  3. *Reduce Net Banking Timeouts via UPI Intent Defaulting* (Severity: MEDIUM)
-  4. *Maximize High Value Customer Segment LTV* (Severity: MEDIUM)
-  5. *Capitalize on High Surge Demand Categories* (Severity: LOW)
-  6. *Prevent Stockouts on Top-Rated Fast Movers* (Severity: MEDIUM)
-- **Natural Language Telemetry Chat**: Ask questions like *"Why are customers abandoning checkout?"* or *"Which payment method performs best?"* with 100% database-verified answers.
-
----
-
-## 🛠️ Tech Stack
-
-- **Frontend**: Streamlit 1.35+, Plotly Express, Custom Fintech CSS
-- **Backend API**: FastAPI, Uvicorn, Pydantic V2
-- **Data & Analytics Layer**: SQLite 3 (Indexed), Pandas, Scikit-learn
-- **AI / LLM Layer**: OpenAI API (`gpt-4o-mini`) + Deterministic NLP Fallback Engine
-- **Testing**: Pytest 8.0+
-
----
-
-## 🚀 Installation & Local Setup
-
-### 1. Clone Repository & Create Virtual Environment
 ```bash
-git clone https://github.com/placeholder/paypilot-agent.git
-cd paypilot-agent
+git clone https://github.com/Nandini443/PAYPILOT-AGENT.git
+cd PAYPILOT-AGENT
+```
 
-# Create and activate virtual environment
+### 2. Create a virtual environment
+
+```bash
 python -m venv venv
-# On Windows:
-.\venv\Scripts\activate
-# On macOS/Linux:
+```
+
+For Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+For macOS/Linux:
+
+```bash
 source venv/bin/activate
 ```
 
-### 2. Install Dependencies
+### 3. Install dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Configure Environment (Optional)
-```bash
-cp .env.example .env
-```
-> **Note**: An OpenAI API key is purely optional. If left blank, PayPilot automatically operates in **100% Offline Demo Mode** using its deterministic intent engine.
+### 4. Configure environment variables
 
-### 4. Seed Database
-```bash
-python -m database.seed
+Create a `.env` file using `.env.example` as a reference.
+
+```env
+OPENAI_API_KEY=your-api-key
+OPENAI_MODEL=gpt-4o-mini
 ```
 
----
+The OpenAI integration is optional. Without an available API key, the application uses its deterministic fallback for shopping intent extraction.
 
-## 🏃 Running the Application
+Never commit `.env` or API keys to GitHub.
 
-### Option A: Launch Interactive Streamlit UI (Recommended)
+### 5. Start the application
+
 ```bash
 streamlit run app/streamlit_app.py
 ```
-*Access UI at `http://localhost:8501`.*
 
-### Option B: Launch FastAPI Backend
+Open the local application at:
+
+```text
+http://localhost:8501
+```
+
+### 6. Run the FastAPI backend (optional)
+
 ```bash
 uvicorn backend.main:app --reload --port 8000
 ```
-*Access Swagger Interactive Docs at `http://localhost:8000/docs`.*
 
----
+API documentation:
 
-## 🧪 Automated Testing
+```text
+http://localhost:8000/docs
+```
 
-Run the full automated test suite (15 unit & integration tests):
+## Evaluation and Testing
+
+The project includes automated tests for customer-agent workflows, merchant-agent workflows, and cart/checkout behaviour.
+
+Run the tests using:
+
 ```bash
 python -m pytest tests/ -v
 ```
 
-### Test Coverage Highlights:
-- `tests/test_products.py`: Search, price filtering, AI match scoring, spec comparison.
-- `tests/test_cart_checkout.py`: Dynamic cart math, order lifecycle, payment FSM transitions (`INITIATED` -> `SUCCESS`/`FAILED`).
-- `tests/test_analytics.py`: Gross revenue, conversion rates, price-bracket abandonment deltas, growth opportunity detection, and zero-hallucination NLP routing.
-- `tests/test_agent_flow.py`: End-to-end customer and merchant agent integration workflows.
+### Evaluation scenarios
 
----
+The following scenarios can be used to evaluate the application with different inputs.
 
-## 📂 Repository Structure
+| Test scenario | Input | Expected behaviour |
+|---|---|---|
+| Product discovery | Wireless headphones under ₹5,000 | Return matching product recommendations |
+| Different budget | Laptop under ₹60,000 | Search using the requested budget |
+| Product comparison | Compare recommended products | Display comparable product details |
+| Multi-item cart | Add two different products | Preserve both items in the cart |
+| Cart checkout | Proceed with multiple products | Prepare an order containing all cart items |
+| Payment confirmation | Confirm simulated payment | Display the simulated transaction result |
+| Merchant analytics | Ask about conversion trends | Return an analytics-based response |
 
-```
-paypilot-agent/
-├── app/
-│   ├── streamlit_app.py          # Unified entrypoint (Customer / Merchant mode)
-│   ├── customer_ui.py            # Customer shopping conversational UI
-│   ├── merchant_ui.py            # Merchant executive dashboard & Copilot
-│   └── components/
-│       ├── product_card.py       # Rich product card with AI badge & reasons
-│       ├── activity_panel.py     # Real-time transparent agent activity panel
-│       └── checkout_modal.py     # Human-in-the-Loop checkout confirmation modal
-├── backend/
-│   ├── main.py                   # FastAPI REST application
-│   └── api/
-│       ├── customer_router.py    # Customer search, cart, and checkout endpoints
-│       └── merchant_router.py    # Merchant KPIs, telemetry, and copilot endpoints
-├── agents/
-│   ├── customer_agent.py         # Autonomous customer shopping agent
-│   ├── merchant_agent.py         # Merchant telemetry growth agent
-│   ├── planner.py                # Multi-step goal planner
-│   └── state.py                  # Pydantic session & telemetry state models
-├── tools/
-│   ├── product_tools.py          # Search, filter, compare, rank catalog tools
-│   ├── cart_tools.py             # Cart line items, pricing, dynamic delivery
-│   ├── payment_tools.py          # Simulated payment FSM (INITIATED -> SUCCESS/FAILED)
-│   ├── order_tools.py            # Order persistence and status management
-│   └── analytics_tools.py        # Telemetry aggregations & growth vector tools
-├── ai/
-│   ├── agent.py                  # Unified AI engine coordinator
-│   ├── llm_client.py             # LLM provider abstraction with fallback
-│   ├── prompts.py                # System prompts and JSON schemas
-│   └── fallback.py               # Deterministic NLP regex intent extractor
-├── analytics/
-│   ├── metrics.py                # Deterministic revenue, AOV, conversion, gateway rates
-│   ├── growth_engine.py          # 6-vector automated opportunity detection
-│   └── insights.py               # Natural language question resolver (Zero Hallucination)
-├── database/
-│   ├── database.py               # Thread-safe SQLite manager & safe read-only query guard
-│   ├── schema.sql                # DDL with indexes for products, orders, transactions
-│   └── seed.py                   # Deterministic synthetic data generator (SEED=42)
-├── data/
-│   ├── products.csv              # Synthetic catalog (32 products across 6 categories)
-│   ├── customers.csv             # Synthetic customer profiles (300 customers)
-│   ├── orders.csv                # Historical orders (1,500 orders)
-│   └── transactions.csv          # Payment transactions (1,153 records)
-├── tests/
-│   ├── conftest.py               # Test configuration & path injection
-│   ├── test_products.py          # Product tools tests
-│   ├── test_cart_checkout.py     # Cart and payment FSM tests
-│   ├── test_analytics.py         # Analytics and growth engine tests
-│   └── test_agent_flow.py        # End-to-end integration tests
-├── docs/
-│   ├── PROJECT_OVERVIEW.md       # Problem, solution, target users, metrics
-│   ├── ARCHITECTURE.md           # System architecture & Mermaid sequence diagrams
-│   ├── AGENT_DESIGN.md           # Agents, tools, HITL safety, FSM, memory
-│   ├── DATA_MODEL.md             # Schema, table specs, synthetic telemetry
-│   ├── API.md                    # RESTful FastAPI documentation
-│   ├── AI_DESIGN.md              # Anti-hallucination framework & fallback mechanics
-│   ├── DEMO_SCRIPT.md            # 5-minute master pitch presentation script
-│   ├── BUILD_CHALLENGES.md       # Real engineering challenges & solutions logged
-│   └── RAZORPAY_SUBMISSION.md    # Formatted Track 1 submission draft
-├── .env.example
-├── .gitignore
-├── requirements.txt
-├── README.md
-└── LICENSE
-```
+**Evaluation status:** These are test scenarios and expected behaviours, not a claim of measured accuracy. Actual test results should be recorded after running the test suite and manually checking the live application.
 
----
+### Results to record
 
-## 🔒 Security & Safety Mandates
+After running the tests, update this table with your actual results.
 
-1. **Explicit Human-in-the-Loop Confirmation**: No transaction can transition to `PROCESSING` or `SUCCESS` without explicit user button interaction.
-2. **Zero Credential Retention**: Never asks for, stores, or transmits real credit card numbers, CVVs, passwords, or banking credentials.
-3. **Safe Read-Only SQL Queries**: Built-in query validator strictly rejects destructive statements (`DROP`, `DELETE`, `UPDATE`, `INSERT`, `ALTER`) in telemetry analytics.
+| Measurement | Result |
+|---|---|
+| Automated tests passed | Fill after running pytest |
+| Automated tests failed | Fill after running pytest |
+| Product discovery scenarios passed | Fill after manual testing |
+| Multi-item checkout scenarios passed | Fill after manual testing |
+| Merchant analytics scenarios passed | Fill after manual testing |
 
----
+## Limitations and Future Improvements
 
-## 📄 Documentation Index
+### Current limitations
 
-- [Project Overview](docs/PROJECT_OVERVIEW.md)
-- [System Architecture & Sequence Diagrams](docs/ARCHITECTURE.md)
-- [Agent & Tool Design Document](docs/AGENT_DESIGN.md)
-- [Data Model & Telemetry Specification](docs/DATA_MODEL.md)
-- [FastAPI REST API Documentation](docs/API.md)
-- [AI Design & Anti-Hallucination Framework](docs/AI_DESIGN.md)
-- [5-Minute Master Pitch Script](docs/DEMO_SCRIPT.md)
-- [Engineering Challenges & Lessons](docs/BUILD_CHALLENGES.md)
-- [Razorpay Track 1 Submission Draft](docs/RAZORPAY_SUBMISSION.md)
+- The application uses synthetic demonstration commerce data rather than live merchant transactions.
+- Payments are simulated; no real money is transferred.
+- Recommendation quality depends on the available product catalog and intent extraction.
+- The deterministic fallback may not understand every complex or ambiguous shopping request.
+- Merchant analytics are limited to the available demonstration dataset.
+- The application has not been validated for production-scale traffic or real payment processing.
 
----
+### Future improvements
 
-## 📜 License
+- Evaluate recommendations against a larger, manually labelled test dataset.
+- Improve intent extraction for ambiguous and multi-condition requests.
+- Add more automated tests for edge cases and failed transactions.
+- Integrate secure, real commerce APIs in a controlled environment.
+- Improve monitoring, logging, and deployment reliability.
 
-Distributed under the [MIT License](LICENSE). Built for the Razorpay AI Builder Internship 2026.
+## AI Tool Usage Disclosure
+
+AI tools were used during development and improvement of this project.
+
+- **ChatGPT:** Used for technical explanations, debugging assistance, code review, implementation guidance, and README preparation.
+- **OpenAI API:** Optional application integration for shopping intent extraction and merchant response generation when configured.
+
+The application also contains Python-based deterministic fallback logic. AI-generated suggestions were reviewed and incorporated into the project during development.
+
+## Safety Notice
+
+PayPilot Agent is a demonstration project. It does not collect real card details, CVVs, banking passwords, or other payment credentials. All checkout and payment operations are simulated.
+
+## Author
+
+**Naga Nandini Papisetti**
+
+GitHub: https://github.com/Nandini443
+
