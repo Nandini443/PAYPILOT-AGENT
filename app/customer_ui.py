@@ -101,9 +101,11 @@ def render_customer_view(state: CustomerSessionState):
             st.markdown(f"**Total Payable**: <span style='font-size: 18px; font-weight: 700; color: #0284C7;'>₹{cart_total['total_payable']:,.2f}</span>", unsafe_allow_html=True)
             if st.button("💳 Proceed to Checkout", key="btn_side_checkout", type="primary", use_container_width=True):
                 if state.cart:
-                    first_prod_id = state.cart[0]["product_id"]
-                    customer_agent.prepare_checkout(first_prod_id, state)
-                    st.session_state["checkout_in_progress"] = True
+                    checkout_result = customer_agent.prepare_cart_checkout(state)
+                    if checkout_result.get("success"):
+                        st.session_state["checkout_in_progress"] = True
+                    else:
+                        st.error(checkout_result.get("error", "Unable to prepare checkout."))
 
         st.markdown("<br>", unsafe_allow_html=True)
         render_agent_activity_panel(state.activity_log)
