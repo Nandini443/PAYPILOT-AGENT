@@ -156,6 +156,50 @@ class CustomerShoppingAgent:
             "requires_confirmation": True
         }
 
+    def prepare_cart_checkout(
+        self,
+        state: CustomerSessionState,
+        payment_method: str = "UPI"
+    ) -> Dict[str, Any]:
+        """Prepare checkout for every item already in the customer's cart."""
+        if not state.cart:
+            return {"success": False, "error": "Your cart is empty."}
+
+        # Keep the complete cart; unlike Buy Now, do not replace it with one product.
+        cart_summary = self.cart_tools.calculate_cart_total(state.cart)
+        order = self.order_tools.create_order(
+            customer_id=state.customer_id,
+            items=state.cart,
+            amount=cart_summary["total_payable"]
+        )
+        state.active_order = order
+
+        txn = self.payment_tools.initiate_payment(
+            order_id=order["order_id"],
+            customer_id=state.customer_id,
+            amount=cart_summary["total_payable"],
+            payment_method=payment_method,
+            product_id=None
+        )
+        state.active_transaction = txn
+
+        item_count = len(state.cart)
+        steps = self.planner.create_checkout_plan(
+            f"cart containing {item_count} product(s)",
+            cart_summary["total_payable"],
+            payment_method
+        )
+        state.activity_log.extend(steps)
+
+        return {
+            "success": True,
+            "order": order,
+            "transaction": txn,
+            "cart_summary": cart_summary,
+            "products": state.cart,
+            "requires_confirmation": True
+        }
+
     def finalize_payment(
         self,
         state: CustomerSessionState,
